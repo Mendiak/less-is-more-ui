@@ -334,6 +334,8 @@ for (const page of pages) {
 
   if (page.html) {
     content = await read(page.html);
+    const info = await stat(join(root, page.html));
+    if (!page.updated || info.mtime > page.updated) page.updated = info.mtime;
   } else {
     content = renderMarkdown(markdownParts.join('\n\n'), { toc });
   }
@@ -355,6 +357,10 @@ for (const page of pages) {
   const crumbs = breadcrumbsFor(page);
   const sidebar = renderSidebar(page);
   const isArticle = page.section === 'docs' || page.section === 'notes';
+  const updated = page.updated ? new Date(page.updated).toISOString().slice(0, 10) : '';
+  const articleMeta = isArticle && updated
+    ? `<meta property="article:modified_time" content="${updated}">\n    <meta property="article:section" content="${page.section === 'docs' ? 'Documentation' : 'Notes'}">`
+    : '';
   const faq = page.faq ? JSON.parse(await read(page.faq)) : null;
   const pageToc = sidebar.toc ? renderToc(toc) : '';
 
@@ -371,6 +377,7 @@ for (const page of pages) {
     .replaceAll('{{CANONICAL}}', abs(page.path))
     .replaceAll('{{OG_IMAGE}}', abs('assets/images/github-screenshot.png'))
     .replaceAll('{{OG_TYPE}}', isArticle ? 'article' : 'website')
+    .replaceAll('{{ARTICLE_META}}', articleMeta)
     .replaceAll('{{NAV}}', navHtml)
     .replaceAll('{{MAIN}}', main)
     .replaceAll('{{JSONLD}}', renderJsonLd(page, { isArticle, faq }))
