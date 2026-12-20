@@ -260,6 +260,17 @@ function renderToc(toc) {
   return `<nav class="page-toc" aria-label="On this page"><p class="sidebar-title">On this page</p><ul>${items}</ul></nav>`;
 }
 
+function renderRelated(page) {
+  if (!page.related || !page.related.length) return '';
+  const links = page.related
+    .map((path) => pages.find((candidate) => candidate.path === path))
+    .filter(Boolean);
+  if (!links.length) return '';
+  return `<nav class="related-links" aria-label="Related pages"><p class="sidebar-title">Related</p><ul>${links
+    .map((item) => `<li><a href="${site.base}${item.path}">${item.nav || item.title}</a></li>`)
+    .join('')}</ul></nav>`;
+}
+
 function renderPager(page) {
   if (page.section !== 'docs' && page.section !== 'notes') return '';
   const siblings = pages
@@ -394,7 +405,7 @@ for (const page of pages) {
   const faq = page.faq ? JSON.parse(await read(page.faq)) : null;
   const pageToc = sidebar.toc ? renderToc(toc) : '';
 
-  const articleHtml = `<article class="prose"><h1>${page.title}</h1>${page.lead ? `<p class="lead">${page.lead}</p>` : ''}${content}${renderPager(page)}</article>`;
+  const articleHtml = `<article class="prose"><h1>${page.title}</h1>${page.lead ? `<p class="lead">${page.lead}</p>` : ''}${content}${renderRelated(page)}${renderPager(page)}</article>`;
 
   const main = sidebar.html
     ? `<div class="docs-shell">${sidebar.html}<div class="docs-main">${renderBreadcrumbs(crumbs)}${articleHtml}${pageToc}</div></div>`
@@ -442,11 +453,16 @@ await writeFile(join(outDir, 'sitemap.xml'), sitemap, 'utf8');
 console.log('built  sitemap.xml');
 
 // llms.txt: an index for agents that consume the site as documentation.
+const llmsGuides = pages.filter((page) => page.section === 'guides');
 const llmsPages = pages.filter((page) => page.section === 'docs' || page.section === 'notes');
 const llms = `# ${site.name}
 
 > A minimalist design system and AI agent skill for calm, functional web interfaces.
 > Design tokens, a CSS reset and modernist UI patterns inspired by Mies, Rams and Vignelli.
+
+## Guides
+
+${llmsGuides.map((page) => `- [${page.nav}](${abs(page.path)}): ${page.description}`).join('\n')}
 
 ## Documentation
 
@@ -463,7 +479,7 @@ console.log('built  llms.txt');
 
 // llms-full.txt: the documentation as plain Markdown, for agent ingestion.
 const fullParts = [];
-for (const page of pages.filter((candidate) => candidate.section === 'docs')) {
+for (const page of pages.filter((candidate) => candidate.section === 'guides' || candidate.section === 'docs')) {
   for (const file of page.sources || []) {
     fullParts.push(`# ${page.title}\n\n${stripLeadingTitle(await read(file))}`);
   }

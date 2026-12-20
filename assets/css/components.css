@@ -18,19 +18,30 @@ html {
     outline-offset: 2px;
 }
 
-::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ui-border-strong) var(--ui-bg);
 }
-::-webkit-scrollbar-track {
-    background: var(--ui-bg);
-}
-::-webkit-scrollbar-thumb {
-    background: var(--ui-border-strong);
-    border-radius: var(--ui-radius);
-}
-::-webkit-scrollbar-thumb:hover {
-    background: var(--ui-accent);
+
+/* Legacy fallback for WebKit/Blink browsers without scrollbar-color */
+@supports not (scrollbar-color: auto) {
+    html {
+        scrollbar-width: auto;
+    }
+    ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+        background: var(--ui-bg);
+    }
+    ::-webkit-scrollbar-thumb {
+        background: var(--ui-border-strong);
+        border-radius: var(--ui-radius);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--ui-accent);
+    }
 }
 
 h1, h2, h3, h4, h5, h6 {

@@ -341,23 +341,73 @@ updateScrollSpy();
 updateProgress();
 
 // Theme Toggle Logic
+// The single source of truth is <meta name="color-scheme">:
+// "light dark" follows the OS, "light"/"dark" pin an override.
 const themeToggle = document.getElementById('theme-toggle');
+const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+const darkSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+function getStoredTheme() {
+    try {
+        const stored = localStorage.getItem('theme');
+        return stored === 'light' || stored === 'dark' ? stored : null;
+    } catch (error) {
+        return null;
+    }
+}
+
+function getSystemTheme() {
+    return darkSchemeQuery.matches ? 'dark' : 'light';
+}
+
+function getCurrentTheme() {
+    return getStoredTheme() || getSystemTheme();
+}
 
 function syncThemeToggle() {
     if (!themeToggle) return;
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    themeToggle.setAttribute('aria-pressed', String(isDark));
+    themeToggle.setAttribute('aria-pressed', String(getCurrentTheme() === 'dark'));
+}
+
+function applyTheme(theme) {
+    if (colorSchemeMeta) {
+        colorSchemeMeta.content = theme || 'light dark';
+    }
+    syncThemeToggle();
 }
 
 syncThemeToggle();
 
 if (themeToggle) {
     themeToggle.addEventListener('click', () => {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        const nextTheme = isDark ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', nextTheme);
-        localStorage.setItem('theme', nextTheme);
-        syncThemeToggle();
+        const systemTheme = getSystemTheme();
+        const nextTheme = getCurrentTheme() === 'dark' ? 'light' : 'dark';
+        // Two-state toggle: choosing the OS scheme again clears the override.
+        const storedTheme = nextTheme === systemTheme ? null : nextTheme;
+        try {
+            if (storedTheme) {
+                localStorage.setItem('theme', storedTheme);
+            } else {
+                localStorage.removeItem('theme');
+            }
+        } catch (error) {
+            // Storage may be blocked; the override still applies for this page view.
+        }
+        applyTheme(storedTheme);
         track('theme_toggle', { theme: nextTheme });
     });
+}
+
+// Keep other tabs in sync with the stored override.
+window.addEventListener('storage', (event) => {
+    if (event.key === 'theme' || event.key === null) {
+        applyTheme(getStoredTheme());
+    }
+});
+
+// When following the OS, keep the toggle state in sync with system changes.
+if (darkSchemeQuery.addEventListener) {
+    darkSchemeQuery.addEventListener('change', syncThemeToggle);
+} else if (darkSchemeQuery.addListener) {
+    darkSchemeQuery.addListener(syncThemeToggle);
 }

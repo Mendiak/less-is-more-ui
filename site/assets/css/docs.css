@@ -59,15 +59,16 @@ body {
 
 .site-nav a {
     color: var(--ui-text-muted);
-    text-decoration: none;
-    padding-bottom: 2px;
-    border-bottom: 1px solid transparent;
-    transition: color var(--ui-transition), border-color var(--ui-transition);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    transition: color var(--ui-transition), text-decoration-color var(--ui-transition);
 }
 
 .site-nav a:hover {
     color: var(--ui-text);
-    border-bottom-color: var(--ui-text);
+    text-decoration-color: currentColor;
 }
 
 .site-actions {
@@ -109,12 +110,12 @@ body {
 .theme-toggle .sun-icon { display: block; }
 .theme-toggle .moon-icon { display: none; }
 
-[data-theme="dark"] .theme-toggle .sun-icon { display: none; }
-[data-theme="dark"] .theme-toggle .moon-icon { display: block; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .sun-icon { display: none; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .moon-icon { display: block; }
 
 @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .theme-toggle .sun-icon { display: none; }
-    :root:not([data-theme="light"]) .theme-toggle .moon-icon { display: block; }
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-toggle .sun-icon { display: none; }
+    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-toggle .moon-icon { display: block; }
 }
 
 /* -------------------------------------------------------------------------
@@ -450,6 +451,40 @@ body {
 .pager-next {
     text-align: right;
     margin-left: auto;
+}
+
+/* Related links */
+
+.related-links {
+    margin-top: var(--space-8);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--ui-border-silent);
+}
+
+.related-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    font-size: var(--step--1);
+}
+
+.related-links li {
+    margin: 0;
+}
+
+.related-links a {
+    color: var(--ui-text);
+    text-decoration: underline;
+    text-decoration-color: var(--ui-border-silent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+.related-links a:hover {
+    text-decoration-color: var(--ui-text);
 }
 
 /* -------------------------------------------------------------------------

@@ -8,12 +8,40 @@ export const site = {
 export const nav = [
   { label: 'Docs', path: 'docs/' },
   { label: 'Case studies', path: 'case-studies/' },
+  { label: 'Compare', path: 'compare/' },
   { label: 'Notes', path: 'notes/' },
   { label: 'FAQ', path: 'faq/' },
-  { label: 'About', path: 'about/' },
 ];
 
 export const pages = [
+  // -------------------------------------------------------------------------
+  // Search-intent landing pages
+  // -------------------------------------------------------------------------
+  {
+    path: 'minimalist-design-system/',
+    nav: 'Minimalist design system',
+    crumb: 'Minimalist design system',
+    section: 'guides',
+    order: 1,
+    title: 'Minimalist design system',
+    seoTitle: 'Minimalist Design System for Calm Web Interfaces',
+    description: 'What a minimalist design system is, the six axioms behind Less Is More UI, and how tokens, typography and grid replace decoration with hierarchy.',
+    sources: ['site/content/pages/minimalist-design-system.md'],
+    related: ['docs/principles/', 'docs/getting-started/', 'compare/', 'ai-agent-skill/'],
+  },
+  {
+    path: 'ai-agent-skill/',
+    nav: 'AI agent design skill',
+    crumb: 'AI agent skill',
+    section: 'guides',
+    order: 2,
+    title: 'AI agent design skill',
+    seoTitle: 'Design System Skill for AI Coding Agents',
+    description: 'Give Claude Code, Codex, Cursor or any file-based AI agent a minimalist design system: principles, tokens, components and review rules they apply by default.',
+    sources: ['site/content/pages/ai-agent-skill.md'],
+    related: ['docs/getting-started/', 'minimalist-design-system/', 'docs/checklist/', 'faq/'],
+  },
+
   // -------------------------------------------------------------------------
   // Documentation
   // -------------------------------------------------------------------------
@@ -28,6 +56,7 @@ export const pages = [
     description: 'Guides for the Less Is More UI design system: principles, typography, grid, components, responsive layout, motion and accessibility.',
     leadingTitle: false,
     sources: ['site/content/pages/docs-index.md'],
+    related: ['minimalist-design-system/', 'docs/checklist/', 'docs/process/'],
   },
   {
     path: 'docs/getting-started/',
@@ -38,6 +67,7 @@ export const pages = [
     seoTitle: 'Getting Started — Install the Minimalist Design System',
     description: 'Install Less Is More UI as an AI agent skill with npx skills add, or as a CSS package from npm. Tokens, reset and components in minutes.',
     sources: ['site/content/pages/getting-started.md'],
+    related: ['ai-agent-skill/', 'minimalist-design-system/', 'docs/checklist/'],
   },
   {
     path: 'docs/principles/',
@@ -48,6 +78,7 @@ export const pages = [
     seoTitle: 'Design Principles and Axioms of Minimalist UI',
     description: 'The six axioms of the essential: justification, typographic dominance, material honesty, proximity and void, the silent grid and the paradox of choice.',
     sources: ['references/axioms.md', 'docs/principles.md'],
+    related: ['docs/grid/', 'docs/typography/', 'notes/the-silent-grid/'],
   },
   {
     path: 'docs/typography/',
@@ -58,6 +89,7 @@ export const pages = [
     seoTitle: 'Minimalist Web Typography: Scale, Pairings and Rhythm',
     description: 'How to build hierarchy with type alone: system font stacks, modernist pairings, an 8px baseline and a modular scale.',
     sources: ['docs/typography.md'],
+    related: ['docs/grid/', 'notes/less-is-more-applied-to-ui/', 'docs/process/'],
   },
   {
     path: 'docs/grid/',
@@ -68,6 +100,7 @@ export const pages = [
     seoTitle: 'The Silent Grid: 12 Columns, Gutters and an 8px Baseline',
     description: 'Construct a Müller-Brockmann grid for the web: 12/6/4 columns, one gutter, an 8px baseline and placement with spans instead of fixed widths.',
     sources: ['references/grid.md'],
+    related: ['docs/typography/', 'notes/the-silent-grid/', 'docs/responsive/'],
   },
   {
     path: 'docs/components/',
@@ -79,6 +112,7 @@ export const pages = [
     description: 'Copy-paste CSS components built on design tokens: buttons, form inputs, cards, icons and typographic hierarchy without shadows or decoration.',
     sources: ['references/components.md'],
     append: 'site/content/pages/components-demos.html',
+    related: ['docs/accessibility/', 'case-studies/', 'docs/checklist/'],
   },
   {
     path: 'docs/responsive/',
@@ -89,6 +123,7 @@ export const pages = [
     seoTitle: 'Reductive Responsive Design: Fewer Elements, Same Clarity',
     description: 'Responsive design as reduction: hide secondary information, simplify navigation, keep 44px touch targets and step type down cleanly.',
     sources: ['docs/responsive.md'],
+    related: ['docs/grid/', 'docs/typography/', 'docs/process/'],
   },
   {
     path: 'docs/animations/',
@@ -99,6 +134,7 @@ export const pages = [
     seoTitle: 'Purposeful Animation and Micro-interactions',
     description: 'When and how to animate a minimalist interface: 100–200ms transitions, opacity over movement, functional feedback and no bouncy easings.',
     sources: ['docs/animations.md'],
+    related: ['docs/accessibility/', 'docs/anti-patterns/', 'docs/checklist/'],
   },
   {
     path: 'docs/accessibility/',
@@ -109,6 +145,7 @@ export const pages = [
     seoTitle: 'Minimalist Accessibility: Contrast, Focus and Semantics',
     description: 'Minimalism must stay inclusive: 4.5:1 contrast, visible focus states, 44px targets, honest HTML and reduced-motion support.',
     sources: ['docs/accessibility.md'],
+    related: ['docs/checklist/', 'docs/components/', 'notes/color-as-signal/'],
   },
   {
     path: 'docs/anti-patterns/',
@@ -119,6 +156,29 @@ export const pages = [
     seoTitle: 'UI Anti-patterns: What to Remove from an Interface',
     description: 'Gradients, glassmorphism, decorative icons and crowded dashboards: the patterns that add noise without adding function.',
     sources: ['docs/anti-patterns.md'],
+    related: ['notes/the-subtractive-pass/', 'docs/checklist/', 'notes/how-to-reduce-visual-clutter/'],
+  },
+  {
+    path: 'docs/checklist/',
+    nav: 'Checklist',
+    section: 'docs',
+    order: 10,
+    title: 'Design checklist',
+    seoTitle: 'Minimalist UI Design Checklist: Points to Review',
+    description: 'A practical minimalist UI checklist: hierarchy, typography, whitespace, colour, components, motion and accessibility checks for any screen.',
+    sources: ['docs/design-checklist.md'],
+    related: ['notes/the-subtractive-pass/', 'docs/anti-patterns/', 'docs/process/'],
+  },
+  {
+    path: 'docs/process/',
+    nav: 'Design process',
+    section: 'docs',
+    order: 11,
+    title: 'Design process',
+    seoTitle: 'How to Design a Minimal Interface: A 6-Step Process',
+    description: 'A step-by-step process for designing a calm interface: define the task, build the grid, start with typography, use whitespace, simplify and polish.',
+    sources: ['docs/design-process.md'],
+    related: ['docs/checklist/', 'minimalist-design-system/', 'case-studies/'],
   },
 
   // -------------------------------------------------------------------------
@@ -133,6 +193,7 @@ export const pages = [
     seoTitle: 'Notes on Minimalist Interface Design',
     description: 'Short essays on applying modernist principles to web interfaces: reduction, the silent grid, colour as signal and the subtractive pass.',
     sources: ['site/content/pages/notes-index.md'],
+    related: ['minimalist-design-system/', 'docs/checklist/', 'notes/how-to-reduce-visual-clutter/'],
   },
   {
     path: 'notes/less-is-more-applied-to-ui/',
@@ -143,6 +204,7 @@ export const pages = [
     seoTitle: 'Less Is More, Applied to User Interfaces',
     description: 'Mies van der Rohe reduced buildings to their structure. Applied to interfaces, the same idea is a test: remove it and see what breaks.',
     sources: ['site/content/notes/less-is-more-applied-to-ui.md'],
+    related: ['docs/principles/', 'case-studies/', 'minimalist-design-system/'],
   },
   {
     path: 'notes/the-silent-grid/',
@@ -153,6 +215,7 @@ export const pages = [
     seoTitle: 'The Silent Grid: Structure You Feel, Not See',
     description: 'Why alignment organises an interface better than borders, cards and containers, and how to build a grid you never render.',
     sources: ['site/content/notes/the-silent-grid.md'],
+    related: ['docs/grid/', 'docs/principles/', 'notes/color-as-signal/'],
   },
   {
     path: 'notes/color-as-signal/',
@@ -163,6 +226,7 @@ export const pages = [
     seoTitle: 'Colour as Signal, Not Decoration',
     description: 'A restrained palette is not an aesthetic preference. Colour is the loudest element on a page, so it should only carry meaning.',
     sources: ['site/content/notes/color-as-signal.md'],
+    related: ['docs/accessibility/', 'docs/components/', 'docs/anti-patterns/'],
   },
   {
     path: 'notes/the-subtractive-pass/',
@@ -173,6 +237,18 @@ export const pages = [
     seoTitle: 'The Subtractive Pass: A Three-Step UI Review',
     description: 'A practical review method for any interface: identify the noise, remove it, then restore hierarchy with type and space.',
     sources: ['site/content/notes/the-subtractive-pass.md'],
+    related: ['notes/how-to-reduce-visual-clutter/', 'docs/checklist/', 'docs/process/'],
+  },
+  {
+    path: 'notes/how-to-reduce-visual-clutter/',
+    nav: 'How to reduce visual clutter',
+    section: 'notes',
+    order: 5,
+    title: 'How to reduce visual clutter in a UI',
+    seoTitle: 'How to Reduce Visual Clutter in a UI Without Losing Information',
+    description: 'A practical guide to removing visual clutter from an interface: containers, decoration, redundant icons, competing colour and hierarchy built on type.',
+    sources: ['site/content/notes/how-to-reduce-visual-clutter.md'],
+    related: ['docs/anti-patterns/', 'notes/the-subtractive-pass/', 'docs/checklist/'],
   },
 
   // -------------------------------------------------------------------------
@@ -183,18 +259,20 @@ export const pages = [
     nav: 'Case studies',
     section: 'support',
     title: 'Case studies',
-    seoTitle: 'Case Studies: Noisy UI vs Essential UI',
-    description: 'Eight common interface patterns compared side by side: cards, navigation, checkout, specs, search, motion, colour and spacing.',
+    seoTitle: 'Minimalist UI Examples: 8 Before and After Case Studies',
+    description: 'Eight common interface patterns compared side by side — cards, navigation, checkout, specs, search, motion, colour and spacing — the noisy way versus the essential way.',
     sources: ['references/case-studies.md'],
+    related: ['minimalist-design-system/', 'compare/', 'notes/the-subtractive-pass/'],
   },
   {
     path: 'compare/',
     nav: 'Compare',
     section: 'support',
     title: 'Less Is More UI vs Tailwind and Bootstrap',
-    seoTitle: 'Less Is More UI vs Tailwind and Bootstrap',
-    description: 'An honest comparison: when a token-based minimalist design system beats a utility framework, and when it does not.',
+    seoTitle: 'A Minimalist Alternative to Tailwind CSS and Bootstrap',
+    description: 'An honest comparison: when a token-based minimalist design system is a better fit than Tailwind or Bootstrap, and when it is not.',
     sources: ['site/content/pages/compare.md'],
+    related: ['minimalist-design-system/', 'ai-agent-skill/', 'docs/getting-started/'],
   },
   {
     path: 'faq/',
@@ -205,6 +283,7 @@ export const pages = [
     description: 'What less-is-more-ui is, how to install it, which agents it supports, whether it replaces Tailwind or Bootstrap and how the licence works.',
     html: 'site/content/pages/faq.html',
     faq: 'site/content/pages/faq.json',
+    related: ['ai-agent-skill/', 'compare/', 'docs/getting-started/'],
   },
   {
     path: 'about/',
@@ -214,6 +293,7 @@ export const pages = [
     seoTitle: 'About Less Is More UI',
     description: 'Why this design system exists: modernist principles, the author, the licence and how the project is maintained.',
     sources: ['site/content/pages/about.md'],
+    related: ['ai-agent-skill/', 'minimalist-design-system/', 'changelog/'],
   },
   {
     path: 'changelog/',

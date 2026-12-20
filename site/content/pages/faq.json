@@ -70,7 +70,7 @@
       "name": "Does it support dark mode?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Themes are driven by tokens and follow the operating system preference by default, with an optional manual override via a data-theme attribute."
+        "text": "Yes. Themes are driven by tokens and follow the operating system preference by default via color-scheme and light-dark(), with an optional manual override via <meta name=\"color-scheme\"> or a data-theme attribute."
       }
     },
     {

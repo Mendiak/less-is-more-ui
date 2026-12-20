@@ -27,6 +27,9 @@ Each guide is self-contained but assumes the same vocabulary: a modular type sca
 ## Where to go next
 
 - [Case studies](/less-is-more-ui/case-studies/) compare eight common interface patterns — cards, navigation, checkout, specs, search, motion, colour and spacing — in their noisy and essential versions.
+- [Minimalist UI design checklist](/less-is-more-ui/docs/checklist/) is a single review pass covering hierarchy, type, space, colour, components, motion and accessibility.
+- [Interface design process](/less-is-more-ui/docs/process/) walks through the six steps for designing a calm screen from task definition to polish.
+- [Minimalist design system](/less-is-more-ui/minimalist-design-system/) explains the approach for people evaluating the system, and [AI agent design skill](/less-is-more-ui/ai-agent-skill/) covers the agent version.
 - [Notes](/less-is-more-ui/notes/) are shorter essays that explain the reasoning behind a single principle.
 - [Compare](/less-is-more-ui/compare/) explains when this system is a good fit and when Tailwind, Bootstrap or a custom design system is the better choice.
 - [FAQ](/less-is-more-ui/faq/) covers installation, supported agents, licensing and maintenance.

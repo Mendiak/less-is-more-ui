@@ -3,6 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            try {
+                var stored = localStorage.getItem('theme');
+                if (stored === 'light' || stored === 'dark') {
+                    document.querySelector('meta[name="color-scheme"]').content = stored;
+                }
+            } catch (error) {
+                // Storage blocked: keep following the OS color scheme.
+            }
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>{{SEO_TITLE}}</title>
     <meta name="description" content="{{DESCRIPTION}}">
     <link rel="canonical" href="{{CANONICAL}}">
@@ -31,14 +46,6 @@
     <meta name="twitter:image" content="{{OG_IMAGE}}">
     <meta name="twitter:image:alt" content="Less Is More UI — Museum of the Essential">
     {{JSONLD}}
-    <script>
-        (function () {
-            var stored = localStorage.getItem('theme');
-            var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-            document.documentElement.setAttribute('data-theme', theme);
-            document.documentElement.classList.add('js');
-        })();
-    </script>
     <!-- Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T5ZJ8T88"></script>
     <script>
@@ -88,6 +95,7 @@
                 <a href="{{BASE}}compare/">Compare</a>
                 <a href="{{BASE}}notes/">Notes</a>
                 <a href="{{BASE}}faq/">FAQ</a>
+                <a href="{{BASE}}about/">About</a>
                 <a href="https://github.com/Mendiak/less-is-more-ui">GitHub</a>
                 <a href="https://www.npmjs.com/package/@mendiak/less-is-more-ui">npm</a>
             </nav>

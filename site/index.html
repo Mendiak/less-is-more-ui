@@ -3,6 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            try {
+                var stored = localStorage.getItem('theme');
+                if (stored === 'light' || stored === 'dark') {
+                    document.querySelector('meta[name="color-scheme"]').content = stored;
+                }
+            } catch (error) {
+                // Storage blocked: keep following the OS color scheme.
+            }
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Less Is More UI — Minimalist Design System for AI Agents</title>
     <meta name="description" content="Minimalist design system and AI agent skill for calm, functional interfaces. Tokens, a CSS reset and modernist UI patterns inspired by Mies, Rams and Vignelli.">
     <link rel="canonical" href="https://mendiak.github.io/less-is-more-ui/">
@@ -81,14 +96,6 @@
             ]
         }
     </script>
-    <script>
-        (function () {
-            var stored = localStorage.getItem('theme');
-            var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-            document.documentElement.setAttribute('data-theme', theme);
-            document.documentElement.classList.add('js');
-        })();
-    </script>
     <!-- Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T5ZJ8T88"></script>
     <script>
@@ -103,7 +110,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@1.61.0/dist/umd/lucide.min.js" defer></script>
+    <script src="https://unpkg.com/lucide@1.61.0/dist/umd/lucide.min.js" integrity="sha384-wx1iBc8a89SnsJAxZPb9eNEoMn4t/Wg111+QJyasxB9Om4SDDtkJeBuXx4NiRwa8" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
 </head>
@@ -163,12 +170,13 @@
     <nav class="explore-nav" aria-label="Project pages">
         <div class="explore-inner">
             <span class="label">Read</span>
+            <a href="minimalist-design-system/">Minimalist design system</a>
+            <a href="ai-agent-skill/">For AI agents</a>
             <a href="docs/">Documentation</a>
             <a href="notes/">Notes</a>
             <a href="case-studies/">Case studies</a>
             <a href="compare/">Compare</a>
             <a href="faq/">FAQ</a>
-            <a href="about/">About</a>
         </div>
     </nav>
 
@@ -922,6 +930,7 @@
                     <div class="precept">
                         <h4>Getting Started</h4>
                         <p>This skill provides your AI agent with a curated set of rules, references, and a custom design system. It allows you to skip the "generic" web look and build professional, focused interfaces by default.</p>
+                        <p><a href="ai-agent-skill/">How the design skill works with Claude Code, Codex and Cursor →</a></p>
                     </div>
 
                     <div class="demo-box no-border">
@@ -968,6 +977,7 @@ Prioritize the typography and remove all the noise."</code></pre>
                     <a href="notes/" class="footer-minimal-link">Notes</a>
                     <a href="compare/" class="footer-minimal-link">Compare</a>
                     <a href="faq/" class="footer-minimal-link">FAQ</a>
+                    <a href="about/" class="footer-minimal-link">About</a>
                     <a href="https://github.com/Mendiak/less-is-more-ui/blob/main/SKILL.md" class="footer-minimal-link">Skill</a>
                     <a href="#foundations" class="footer-minimal-link">Top</a>
                 </nav>

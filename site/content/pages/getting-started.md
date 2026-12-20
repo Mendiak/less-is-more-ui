@@ -54,3 +54,5 @@ Then import everything, or only the parts you need:
 ## Requirements
 
 The stylesheet uses custom properties and `color-scheme` support, which every current browser implements. No build step and no JavaScript are required; the showcase uses a little JS for the theme toggle and for copy buttons, and the design works without it.
+
+If you want to understand how the skill is structured or how it works with Claude Code, Codex and Cursor, read the [AI agent design skill overview](/less-is-more-ui/ai-agent-skill/).

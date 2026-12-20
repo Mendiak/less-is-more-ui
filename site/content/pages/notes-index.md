@@ -6,6 +6,7 @@ Short essays on applying modernist principles to interface design. They are the 
 - [The silent grid](/less-is-more-ui/notes/the-silent-grid/) — why alignment beats borders, and how to organise a page without drawing a single container.
 - [Colour as signal, not decoration](/less-is-more-ui/notes/color-as-signal/) — colour is the loudest element on a screen, so it should only carry meaning: state, emphasis, error.
 - [The subtractive pass](/less-is-more-ui/notes/the-subtractive-pass/) — a three-step review for any interface: identify the noise, remove it, restore hierarchy with type and space.
+- [How to reduce visual clutter in a UI](/less-is-more-ui/notes/how-to-reduce-visual-clutter/) — a practical pass through containers, decoration, icons, colour and hierarchy.
 
 ## How to read them
 

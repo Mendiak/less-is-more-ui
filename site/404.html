@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Page not found | Less Is More UI</title>
     <meta name="robots" content="noindex, follow">
     <meta name="google-site-verification" content="7tAbK2WB9Cx4uF76izgXcrBdBXVeqDfUd9A97KrLewU" />
@@ -17,18 +19,11 @@
     <!-- End Google Tag Manager -->
     <style>
         :root {
-            --bg: #ffffff;
-            --text: #000000;
-            --muted: #444444;
-            --rule: #000000;
-        }
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #000000;
-                --text: #ffffff;
-                --muted: #aaaaaa;
-                --rule: #ffffff;
-            }
+            color-scheme: light dark;
+            --bg: light-dark(#ffffff, #000000);
+            --text: light-dark(#000000, #ffffff);
+            --muted: light-dark(#444444, #aaaaaa);
+            --rule: light-dark(#000000, #ffffff);
         }
         *,
         *::before,

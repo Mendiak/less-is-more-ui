@@ -18,6 +18,12 @@ Less Is More UI is not a utility framework and it is not a component library in 
 - **No build step.** Import three files and you are done; the CSS is readable and meant to be read.
 - **Agents and humans share the same rules.** The rules are written down as prose, which is what makes the skill version useful.
 
+## Is it a Tailwind alternative?
+
+For some projects, yes — but the trade is different. Tailwind gives you low-level utilities and leaves the visual decisions to your team; Less Is More UI makes those decisions in advance through tokens and a small set of patterns. If what you want is a lightweight alternative to Tailwind with no build step, no configuration file and no class names in your markup, this system is a reasonable fit: import three CSS files and the spacing scale, type scale and components are ready.
+
+If your team already has strong design conventions and wants primitives rather than opinions, Tailwind is the better tool. The two can also coexist: the tokens are plain custom properties and the components are ordinary classes that work alongside a utility layer. If you are weighing the overall approach, the [minimalist design system overview](/less-is-more-ui/minimalist-design-system/) explains what the tokens and axioms contain.
+
 ## Where Tailwind is the better choice
 
 Tailwind is a tool for people who already know what they want to build. It gives you the primitives and gets out of the way; the consistency comes from your team's conventions, not from the framework. If you have a design system of your own, or a team comfortable owning one, Tailwind will not fight you.
