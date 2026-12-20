@@ -11,8 +11,13 @@
 }
 
 html {
-    scroll-behavior: smooth;
     scroll-padding-top: calc(var(--sticky-nav-h) + var(--space-2));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 body {
@@ -101,7 +106,12 @@ p, li {
     background-color: var(--ui-accent);
     width: 0%;
     z-index: 9999;
-    transition: width 0.1s ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #reading-progress {
+        transition: width 0.1s ease-out;
+    }
 }
 
 /* ============================================
@@ -176,10 +186,14 @@ header.hero {
     right: 0;
     z-index: 100;
     transform: translateY(-100%);
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    will-change: transform;
     background: var(--ui-bg);
     border-bottom: 2px solid var(--ui-border-strong);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sticky-nav {
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
 }
 
 .sticky-nav.is-visible {
@@ -524,34 +538,17 @@ main {
 .designer-image {
     width: 100%;
     height: auto;
-    filter: var(--designer-image-filter, grayscale(1) contrast(1.1));
-    mix-blend-mode: var(--designer-image-blend, multiply);
     transition: filter var(--ui-transition);
 }
 
+/* Portraits are transparent PNGs with black ink; invert in dark themes. */
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .designer-image {
-    --designer-image-filter: grayscale(1) contrast(1.2);
-    --designer-image-blend: screen;
-}
-
-.designer-image:hover {
-    filter: var(--designer-image-hover-filter, grayscale(0) contrast(1.1));
-}
-
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .designer-image:hover {
-    --designer-image-hover-filter: grayscale(0) contrast(1.2);
-    mix-blend-mode: normal;
+    filter: invert(1);
 }
 
 @media (prefers-color-scheme: dark) {
     :root:has(> head > meta[name="color-scheme"][content="light dark"]) .designer-image {
-        --designer-image-filter: grayscale(1) contrast(1.2);
-        --designer-image-blend: screen;
-    }
-
-    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .designer-image:hover {
-        --designer-image-hover-filter: grayscale(0) contrast(1.2);
-        mix-blend-mode: normal;
+        filter: invert(1);
     }
 }
 
@@ -748,7 +745,12 @@ code {
 .button:hover {
     background-color: var(--ui-text);
     color: var(--ui-surface);
-    transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .button:hover {
+        transform: translateY(-2px);
+    }
 }
 
 .button--primary {
@@ -1440,11 +1442,16 @@ footer a:hover {
 }
 
 .noisy-copy:hover {
-    transform: scale(1.1);
     box-shadow: 0 0 15px rgba(79, 172, 254, 0.5);
     background: #f0f8ff;
     border-color: #4facfe;
     color: #4facfe;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .noisy-copy:hover {
+        transform: scale(1.1);
+    }
 }
 
 .essential-copy {
@@ -1464,7 +1471,12 @@ footer a:hover {
 
 .essential-copy:active {
     background: var(--ui-border-silent);
-    transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .essential-copy:active {
+        transform: translateY(1px);
+    }
 }
 
 .essential-copy.confirmed {
@@ -1802,67 +1814,34 @@ footer a:hover {
     color: var(--ui-text-dim);
 }
 
-/* Scroll Reveal Animation */
-.js .pillar,
-.js .designer-profile,
-.js .comparison-item,
-.js .surface-subtle {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-    will-change: opacity, transform;
-}
-
-.js .pillar.is-visible,
-.js .designer-profile.is-visible,
-.js .comparison-item.is-visible,
-.js .surface-subtle.is-visible {
-    opacity: 1;
-    transform: none;
-}
-
-.reveal-element {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-    will-change: opacity, transform;
-}
-
-.reveal-element.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Respect reduced motion preferences */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-
-    .reveal-element {
-        opacity: 1;
-        transform: none;
-    }
-
+/* Scroll Reveal Animation (opt-in: static by default under reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
     .js .pillar,
     .js .designer-profile,
     .js .comparison-item,
     .js .surface-subtle {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .js .pillar.is-visible,
+    .js .designer-profile.is-visible,
+    .js .comparison-item.is-visible,
+    .js .surface-subtle.is-visible {
         opacity: 1;
         transform: none;
     }
 
-    .button:hover {
-        transform: none;
+    .reveal-element {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .reveal-element.is-visible {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
@@ -2028,15 +2007,24 @@ footer a:hover {
         gap: var(--space-2);
         opacity: 0;
         visibility: hidden;
-        transform: translateY(-10px);
-        transition: all var(--ui-transition);
+        transition: opacity var(--ui-transition), visibility var(--ui-transition);
         z-index: 99;
     }
 
     .sticky-nav-links.is-open {
         opacity: 1;
         visibility: visible;
-        transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .sticky-nav-links {
+            transform: translateY(-10px);
+            transition: opacity var(--ui-transition), transform var(--ui-transition), visibility var(--ui-transition);
+        }
+
+        .sticky-nav-links.is-open {
+            transform: translateY(0);
+        }
     }
 
     .sticky-nav-link {

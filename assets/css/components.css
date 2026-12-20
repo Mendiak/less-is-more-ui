@@ -4,8 +4,13 @@
 }
 
 html {
-    scroll-behavior: smooth;
     scroll-padding-top: var(--space-4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 ::selection {
@@ -274,7 +279,12 @@ label {
 .button:hover {
     background-color: var(--ui-text);
     color: var(--ui-surface);
-    transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .button:hover {
+        transform: translateY(-2px);
+    }
 }
 
 .button--primary {
