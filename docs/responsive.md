@@ -46,4 +46,30 @@ Even if the screen is small, buttons and inputs must remain large enough for tou
 ```
 
 ### 4. Fluid Typography
+
 Use fluid typography or step down font sizes cleanly so headings don't overwhelm the screen, but maintain strong contrast in font weights to preserve hierarchy.
+
+```css
+h1 {
+  font-size: clamp(1.75rem, 5vw + 0.5rem, 3.25rem);
+  line-height: 1.1;
+}
+```
+
+`clamp()` keeps the type scale continuous between a minimum and a maximum, so there is no breakpoint at which a headline suddenly jumps in size. Use the same idea for section spacing when generous whitespace would otherwise crowd a phone screen.
+
+## Breakpoints are a last resort
+
+Start from the narrowest layout and add content back as space becomes available. A small set of breakpoints is enough for most sites: roughly `640px`, `768px` and `1024px`. If a component needs a breakpoint of its own, that is usually a sign it contains too many elements or too much secondary information.
+
+When a breakpoint is reached, prefer changing layout direction and column count over scaling everything down. Text should remain at a comfortable reading size on a phone; if a line no longer fits, remove content from the line rather than shrinking the type.
+
+## Content priority test
+
+Before adding responsive rules to a screen, answer three questions:
+
+1. What is the one task this screen exists for?
+2. Which elements are required to complete it on a phone?
+3. What can be moved to a separate view, collapsed, or removed entirely?
+
+If the answers are unclear, the desktop layout is probably carrying the same ambiguity. Fix the content hierarchy first, then let the grid adapt. See the [grid guide](/less-is-more-ui/docs/grid/) for column structure and the [accessibility rules](/less-is-more-ui/docs/accessibility/) for minimum touch-target sizes.

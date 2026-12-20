@@ -278,7 +278,14 @@ function renderPager(page) {
 }
 
 function renderJsonLd(page, { isArticle, faq }) {
+  const isCollection = page.path === 'docs/' || page.path === 'notes/';
   const graph = [{
+    '@type': 'WebSite',
+    '@id': `${site.origin}${site.base}#website`,
+    name: site.name,
+    url: `${site.origin}${site.base}`,
+    inLanguage: 'en',
+  }, {
     '@type': 'BreadcrumbList',
     itemListElement: breadcrumbsFor(page).map((crumb, index) => ({
       '@type': 'ListItem',
@@ -288,7 +295,30 @@ function renderJsonLd(page, { isArticle, faq }) {
     })),
   }];
 
-  if (isArticle) {
+  if (isCollection) {
+    const items = pages
+      .filter((candidate) => candidate.section === page.section && candidate.path !== page.path)
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+      .map((candidate, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: abs(candidate.path),
+        name: candidate.nav,
+      }));
+    graph.push({
+      '@type': 'CollectionPage',
+      name: page.seoTitle,
+      description: page.description,
+      url: abs(page.path),
+      inLanguage: 'en',
+      isPartOf: { '@id': `${site.origin}${site.base}#website` },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: items.length,
+        itemListElement: items,
+      },
+    });
+  } else if (isArticle) {
     graph.push({
       '@type': 'TechArticle',
       headline: page.seoTitle,

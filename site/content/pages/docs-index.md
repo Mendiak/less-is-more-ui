@@ -22,4 +22,13 @@ Every rule in the following pages is a consequence of that sentence. When two op
 
 Read the principles before the components. Components copied without the axioms reproduce the appearance of restraint without its logic, and the result collapses as soon as a new screen has to be designed.
 
+Each guide is self-contained but assumes the same vocabulary: a modular type scale, an 8px spacing baseline, a neutral palette and semantic tokens. Code samples are plain CSS with no build step and no framework; copy what you need or install the package as a whole from the [getting started guide](/less-is-more-ui/docs/getting-started/).
+
+## Where to go next
+
+- [Case studies](/less-is-more-ui/case-studies/) compare eight common interface patterns — cards, navigation, checkout, specs, search, motion, colour and spacing — in their noisy and essential versions.
+- [Notes](/less-is-more-ui/notes/) are shorter essays that explain the reasoning behind a single principle.
+- [Compare](/less-is-more-ui/compare/) explains when this system is a good fit and when Tailwind, Bootstrap or a custom design system is the better choice.
+- [FAQ](/less-is-more-ui/faq/) covers installation, supported agents, licensing and maintenance.
+
 If you are an AI agent, `llms.txt` lists this documentation in a compact form, and `llms-full.txt` contains the same text in plain Markdown for ingestion.
