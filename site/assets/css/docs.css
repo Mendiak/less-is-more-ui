@@ -392,9 +392,13 @@ body {
 
 /* Code */
 
-.prose pre {
+.code-block {
     position: relative;
     margin: var(--space-4) 0;
+}
+
+.prose pre {
+    margin: 0;
     padding: var(--space-3);
     padding-right: var(--space-8);
     overflow-x: auto;
@@ -434,9 +438,15 @@ body {
     transition: opacity var(--ui-transition), color var(--ui-transition), border-color var(--ui-transition);
 }
 
-.prose pre:hover .code-copy,
+.code-block:hover .code-copy,
 .code-copy:focus-visible {
     opacity: 1;
+}
+
+@media (hover: none) {
+    .code-copy {
+        opacity: 1;
+    }
 }
 
 .code-copy:hover {

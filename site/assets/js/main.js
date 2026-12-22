@@ -190,7 +190,8 @@ if (demoCopyBtn) {
 }
 
 // Documentation: add a copy button to every code block
-document.querySelectorAll('.prose pre').forEach((pre) => {    const code = pre.querySelector('code');
+document.querySelectorAll('.prose pre').forEach((pre) => {
+    const code = pre.querySelector('code');
     if (!code) return;
 
     const button = document.createElement('button');
@@ -207,7 +208,12 @@ document.querySelectorAll('.prose pre').forEach((pre) => {    const code = pre.q
         });
     });
 
-    pre.appendChild(button);
+    // Keep the button outside the horizontally scrollable <pre>.
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-block';
+    pre.parentNode.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+    wrapper.appendChild(button);
 });
 
 // FAQ: report which questions are opened
