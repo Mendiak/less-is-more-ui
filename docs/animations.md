@@ -78,7 +78,7 @@ For anything that enters or leaves the viewport, animate only `opacity` and `tra
 
 ## Loading and feedback
 
-A loading state should reduce uncertainty, not perform activity. Prefer a short, static status line or a subtle opacity change over spinning ornaments. When an action completes, confirm it close to where the action happened — a button label change or a small inline message is easier to associate with the cause than a toast in a far corner.
+A loading state should reduce uncertainty, not perform activity. Prefer a short, static status line or a subtle opacity change over spinning ornaments. When an action completes, confirm it close to where the action happened: a button label change or a small inline message is easier to associate with the cause than a toast in a far corner.
 
 ## Anti-patterns in Animation
 

@@ -1,4 +1,4 @@
-AI coding agents are fast, but when left to their own judgement they produce the same interface: rounded cards with soft shadows, a gradient hero, decorative icons and a dashboard built from containers. Less Is More UI is a design skill that gives an agent a different default — a small, written system it can apply while generating or reviewing a UI.
+AI coding agents are fast, but when left to their own judgement they produce the same interface: rounded cards with soft shadows, a gradient hero, decorative icons and a dashboard built from containers. Less Is More UI is a design skill that gives an agent a different default: a small, written system it can apply while generating or reviewing a UI.
 
 ## What the skill changes
 
@@ -8,8 +8,8 @@ Concretely, the agent learns to:
 
 - **Structure with typography and space first**, and reach for a card or border only when grouping still fails.
 - **Use one grid, one spacing scale and one accent colour** instead of inventing values per section.
-- **Remove decoration that imitates depth** — gradients, glassmorphism, heavy shadows.
-- **Keep interactive elements honest** — a button is a `<button>`, focus states are visible, touch targets are large enough.
+- **Remove decoration that imitates depth**: gradients, glassmorphism, heavy shadows.
+- **Keep interactive elements honest**: a button is a `<button>`, focus states are visible, touch targets are large enough.
 - **Review its own output** with the [subtractive pass](/less-is-more-ui/notes/the-subtractive-pass/) and the [design checklist](/less-is-more-ui/docs/checklist/).
 
 ## How it works
@@ -49,12 +49,12 @@ The [getting started guide](/less-is-more-ui/docs/getting-started/) lists every 
 
 The skill points the agent to short, specific documents rather than a single long prompt:
 
-- [Principles](/less-is-more-ui/docs/principles/) — the six axioms every decision is measured against.
-- [Typography](/less-is-more-ui/docs/typography/) and [the grid](/less-is-more-ui/docs/grid/) — the scales that establish hierarchy.
-- [Components](/less-is-more-ui/docs/components/) — buttons, inputs, cards, filters and specifications.
-- [Responsive](/less-is-more-ui/docs/responsive/) and [animation](/less-is-more-ui/docs/animations/) — how the system adapts and moves.
-- [Accessibility](/less-is-more-ui/docs/accessibility/) and [anti-patterns](/less-is-more-ui/docs/anti-patterns/) — what to guarantee and what to remove.
-- [Design process](/less-is-more-ui/docs/process/) and [checklist](/less-is-more-ui/docs/checklist/) — a repeatable workflow and review pass.
+- [Principles](/less-is-more-ui/docs/principles/): the six axioms every decision is measured against.
+- [Typography](/less-is-more-ui/docs/typography/) and [the grid](/less-is-more-ui/docs/grid/): the scales that establish hierarchy.
+- [Components](/less-is-more-ui/docs/components/): buttons, inputs, cards, filters and specifications.
+- [Responsive](/less-is-more-ui/docs/responsive/) and [animation](/less-is-more-ui/docs/animations/): how the system adapts and moves.
+- [Accessibility](/less-is-more-ui/docs/accessibility/) and [anti-patterns](/less-is-more-ui/docs/anti-patterns/): what to guarantee and what to remove.
+- [Design process](/less-is-more-ui/docs/process/) and [checklist](/less-is-more-ui/docs/checklist/): a repeatable workflow and review pass.
 
 For large prompts, `llms-full.txt` on this site contains the documentation as plain Markdown, ready for ingestion.
 
@@ -62,7 +62,7 @@ For large prompts, `llms-full.txt` on this site contains the documentation as pl
 
 A one-off prompt can make a single page look calmer, but it drifts as soon as the session ends or another task begins. A versioned skill keeps the rules consistent across files, features and team members, and it gives the agent references it can consult instead of guessing. The result is less re-prompting and fewer contradictory design decisions in the same codebase.
 
-## Where it fits — and where it does not
+## Where it fits, and where it does not
 
 The skill is most useful for content sites, documentation, marketing pages, settings and product surfaces where hierarchy and calm matter. It is a poor fit for data-dense dashboards where density is the feature, or for teams that already own a mature design system. The [comparison page](/less-is-more-ui/compare/) covers those cases, and the [FAQ](/less-is-more-ui/faq/) answers licence, maintenance and customisation questions.
 

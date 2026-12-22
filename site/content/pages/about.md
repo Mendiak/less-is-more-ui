@@ -2,7 +2,7 @@ Less Is More UI exists because most generated interfaces look the same: rounded 
 
 ## The premise
 
-This project starts from the modernist claim that structure and typography can carry an interface on their own. If that is true, most decoration is not just unnecessary — it is a cost. Every shadow, border and badge is something the user has to read past.
+This project starts from the modernist claim that structure and typography can carry an interface on their own. If that is true, most decoration is not just unnecessary; it is a cost. Every shadow, border and badge is something the user has to read past.
 
 The system turns that claim into rules that an AI agent can follow and that a person can verify. The rules are in the [documentation](/less-is-more-ui/docs/); the showcase applies them to real interface patterns.
 

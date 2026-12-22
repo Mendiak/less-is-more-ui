@@ -2,15 +2,15 @@ This is the reference for the system behind the interface. It explains why certa
 
 ## Start here
 
-1. **[Getting started](/less-is-more-ui/docs/getting-started/)** — install the skill or the CSS package.
-2. **[Principles](/less-is-more-ui/docs/principles/)** — the six axioms every decision is measured against.
-3. **[Typography](/less-is-more-ui/docs/typography/)** — hierarchy without decoration.
-4. **[The grid](/less-is-more-ui/docs/grid/)** — columns, gutters and an 8px baseline.
-5. **[Components](/less-is-more-ui/docs/components/)** — buttons, inputs, cards and icons.
-6. **[Responsive](/less-is-more-ui/docs/responsive/)** — reduction, not stacking.
-7. **[Animation](/less-is-more-ui/docs/animations/)** — feedback, not decoration.
-8. **[Accessibility](/less-is-more-ui/docs/accessibility/)** — clarity for everyone.
-9. **[Anti-patterns](/less-is-more-ui/docs/anti-patterns/)** — what to remove first.
+1. **[Getting started](/less-is-more-ui/docs/getting-started/)**: install the skill or the CSS package.
+2. **[Principles](/less-is-more-ui/docs/principles/)**: the six axioms every decision is measured against.
+3. **[Typography](/less-is-more-ui/docs/typography/)**: hierarchy without decoration.
+4. **[The grid](/less-is-more-ui/docs/grid/)**: columns, gutters and an 8px baseline.
+5. **[Components](/less-is-more-ui/docs/components/)**: buttons, inputs, cards and icons.
+6. **[Responsive](/less-is-more-ui/docs/responsive/)**: reduction, not stacking.
+7. **[Animation](/less-is-more-ui/docs/animations/)**: feedback, not decoration.
+8. **[Accessibility](/less-is-more-ui/docs/accessibility/)**: clarity for everyone.
+9. **[Anti-patterns](/less-is-more-ui/docs/anti-patterns/)**: what to remove first.
 
 ## The short version
 
@@ -26,7 +26,7 @@ Each guide is self-contained but assumes the same vocabulary: a modular type sca
 
 ## Where to go next
 
-- [Case studies](/less-is-more-ui/case-studies/) compare eight common interface patterns — cards, navigation, checkout, specs, search, motion, colour and spacing — in their noisy and essential versions.
+- [Case studies](/less-is-more-ui/case-studies/) compare eight common interface patterns (cards, navigation, checkout, specs, search, motion, colour and spacing) in their noisy and essential versions.
 - [Minimalist UI design checklist](/less-is-more-ui/docs/checklist/) is a single review pass covering hierarchy, type, space, colour, components, motion and accessibility.
 - [Interface design process](/less-is-more-ui/docs/process/) walks through the six steps for designing a calm screen from task definition to polish.
 - [Minimalist design system](/less-is-more-ui/minimalist-design-system/) explains the approach for people evaluating the system, and [AI agent design skill](/less-is-more-ui/ai-agent-skill/) covers the agent version.

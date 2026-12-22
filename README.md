@@ -1,6 +1,6 @@
 # Less Is More UI
 
-> "Good design is as little design as possible." — Dieter Rams
+> Dieter Rams: "Good design is as little design as possible."
 
 <p>
   <a href="https://www.npmjs.com/package/@mendiak/less-is-more-ui"><img src="https://img.shields.io/npm/v/@mendiak/less-is-more-ui?style=flat-square&color=000" alt="npm version"></a>
@@ -140,7 +140,7 @@ One-time setup: **Settings → Pages → Build and deployment → Source: GitHub
 
 ## Contributing
 
-Issues and pull requests are welcome. A report with a concrete screen and a concrete problem is more useful than an abstract suggestion. If you change a rule, update the corresponding Markdown in `docs/` or `references/` — the website is generated from it.
+Issues and pull requests are welcome. A report with a concrete screen and a concrete problem is more useful than an abstract suggestion. If you change a rule, update the corresponding Markdown in `docs/` or `references/`, since the website is generated from it.
 
 ## License
 

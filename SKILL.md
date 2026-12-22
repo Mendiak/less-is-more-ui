@@ -22,7 +22,7 @@ The goal is to create interfaces where **reduction is the primary value**. Every
 Understand the philosophical roots of minimalist design. Detailed in `docs/principles.md` and `docs/design-manifesto.md`.
 - **Miesian Clarity**: Remove all decorative elements. Let the content speak.
 - **Sullivan's Logic**: Form follows function. Every element must reflect its purpose.
-- **Müller-Brockmann's Grid**: Construct the mathematical structure — columns, gutters, baseline — before styling. Placement is expressed as spans, not arbitrary widths.
+- **Müller-Brockmann's Grid**: Construct the mathematical structure (columns, gutters, baseline) before styling. Placement is expressed as spans, not arbitrary widths.
 - **Vignelli's Discipline**: Use grids, type, scale, and alignment as a complete visual system.
 - **Rams' Systemic Simplicity**: Good design is understandable and unobtrusive.
 

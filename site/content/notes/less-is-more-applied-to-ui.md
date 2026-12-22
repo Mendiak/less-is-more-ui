@@ -4,7 +4,7 @@ Applied to an interface, that claim becomes a test: **if removing an element doe
 
 ## The test, not the style
 
-Most "minimal" interfaces fail because they treat reduction as a visual finish. They keep the same structure as a busy page — the same number of containers, the same hierarchy built from boxes — and simply paint everything white with thin grey borders. The noise is quieter, but it is still noise. The user still has to scan containers to find content.
+Most "minimal" interfaces fail because they treat reduction as a visual finish. They keep the same structure as a busy page (the same number of containers, the same hierarchy built from boxes) and simply paint everything white with thin grey borders. The noise is quieter, but it is still noise. The user still has to scan containers to find content.
 
 The test is harder than the look. Pick any element on the screen: a border, an icon, a label, a section heading, a coloured badge. Delete it. Does the task still succeed?
 
@@ -13,7 +13,7 @@ The test is harder than the look. Pick any element on the screen: a border, an i
 - A **headline** above three lines of related text may be redundant if the first line can be made to read as a headline.
 - A **badge** that says "New" is only justified if "new" changes what the user should do. Otherwise it is merchandise.
 
-If the interface still works after removal, keep it removed. If something breaks, you have found a load-bearing element — which is exactly what you wanted to know.
+If the interface still works after removal, keep it removed. If something breaks, you have found a load-bearing element, which is exactly what you wanted to know.
 
 ## What replaces the noise
 

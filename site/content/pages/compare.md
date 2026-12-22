@@ -1,4 +1,4 @@
-Less Is More UI is not a utility framework and it is not a component library in the Bootstrap sense. It is a small set of decisions — tokens, a reset, and a handful of components — that keep an interface calm. Comparing it to Tailwind or Bootstrap is only useful if the comparison is about the problem each one solves.
+Less Is More UI is not a utility framework and it is not a component library in the Bootstrap sense. It is a small set of decisions (tokens, a reset, and a handful of components) that keep an interface calm. Comparing it to Tailwind or Bootstrap is only useful if the comparison is about the problem each one solves.
 
 ## At a glance
 
@@ -20,7 +20,7 @@ Less Is More UI is not a utility framework and it is not a component library in 
 
 ## Is it a Tailwind alternative?
 
-For some projects, yes — but the trade is different. Tailwind gives you low-level utilities and leaves the visual decisions to your team; Less Is More UI makes those decisions in advance through tokens and a small set of patterns. If what you want is a lightweight alternative to Tailwind with no build step, no configuration file and no class names in your markup, this system is a reasonable fit: import three CSS files and the spacing scale, type scale and components are ready.
+For some projects, yes, but the trade is different. Tailwind gives you low-level utilities and leaves the visual decisions to your team; Less Is More UI makes those decisions in advance through tokens and a small set of patterns. If what you want is a lightweight alternative to Tailwind with no build step, no configuration file and no class names in your markup, this system is a reasonable fit: import three CSS files and the spacing scale, type scale and components are ready.
 
 If your team already has strong design conventions and wants primitives rather than opinions, Tailwind is the better tool. The two can also coexist: the tokens are plain custom properties and the components are ordinary classes that work alongside a utility layer. If you are weighing the overall approach, the [minimalist design system overview](/less-is-more-ui/minimalist-design-system/) explains what the tokens and axioms contain.
 
@@ -38,9 +38,9 @@ The trade-off is the opposite of this system's premise: Bootstrap's default look
 
 ## When not to use Less Is More UI
 
-- **Data-dense applications** — dashboards, tables with dozens of columns, and tools where density is a feature. Minimalism here can hide information that experts rely on.
-- **Marketing pages that need visual persuasion** — large imagery, motion and expressive colour are legitimate there. This system will make them quiet, which may not be the goal.
-- **Teams without design ownership** — no system replaces the need to decide what matters on a screen.
+- **Data-dense applications**: dashboards, tables with dozens of columns, and tools where density is a feature. Minimalism here can hide information that experts rely on.
+- **Marketing pages that need visual persuasion**: large imagery, motion and expressive colour are legitimate there. This system will make them quiet, which may not be the goal.
+- **Teams without design ownership**: no system replaces the need to decide what matters on a screen.
 
 ## Using them together
 

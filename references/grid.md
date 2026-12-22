@@ -10,10 +10,10 @@ The grid is an ordering system. It decides where things go before you decide how
 
 Before writing components, define four values:
 
-1. **Columns** — 12 on desktop, 6 on tablet, 4 on mobile.
-2. **Gutter** — one value from the spacing scale. `--space-2` (16px) on desktop, `--space-1` (8px) on narrow screens.
-3. **Margins** — the outer breathing room, taken from the spacing scale.
-4. **Baseline** — the vertical rhythm. `--space-base` is 8px; every line-height and vertical gap should land on a multiple of it.
+1. **Columns**: 12 on desktop, 6 on tablet, 4 on mobile.
+2. **Gutter**: one value from the spacing scale. `--space-2` (16px) on desktop, `--space-1` (8px) on narrow screens.
+3. **Margins**: the outer breathing room, taken from the spacing scale.
+4. **Baseline**: the vertical rhythm. `--space-base` is 8px; every line-height and vertical gap should land on a multiple of it.
 
 ## Place with spans
 

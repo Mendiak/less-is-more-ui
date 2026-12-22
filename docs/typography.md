@@ -1,6 +1,6 @@
 # Modernist Typography & Pairing
 
-In a minimalist interface, typography is not just a carrier of information—it **is** the interface. When you remove shadows, gradients, and borders, the weight, scale, and rhythm of your type must carry the entire visual hierarchy.
+In a minimalist interface, typography is not just a carrier of information; it **is** the interface. When you remove shadows, gradients, and borders, the weight, scale, and rhythm of your type must carry the entire visual hierarchy.
 
 ## 1. The "Invisible" System Stack
 For the ultimate minimalist approach, use the fonts already installed on the user's device. They require zero load time and feel native to the OS.

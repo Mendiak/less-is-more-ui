@@ -11,7 +11,7 @@ Avoid:
 - glassmorphism
 - neumorphism
 
-Decoration that imitates physical depth — soft shadows, frosted glass, extruded edges — promises a material that does not exist on screen. It also ages quickly: the interface starts to look dated before the content does. A flat surface with a clear typographic hierarchy is both calmer and more durable.
+Decoration that imitates physical depth (soft shadows, frosted glass, extruded edges) promises a material that does not exist on screen. It also ages quickly: the interface starts to look dated before the content does. A flat surface with a clear typographic hierarchy is both calmer and more durable.
 
 ## Visual clutter
 
@@ -43,7 +43,7 @@ Avoid:
 - every heading set at the same size or weight
 - colour used for decoration rather than state
 
-If two actions are equally prominent, the user has to decide which one is primary. Choose one primary action, make the rest secondary, and let the type scale establish the reading order. Colour should confirm state and meaning, not decorate — see [colour as signal](/less-is-more-ui/notes/color-as-signal/).
+If two actions are equally prominent, the user has to decide which one is primary. Choose one primary action, make the rest secondary, and let the type scale establish the reading order. Colour should confirm state and meaning, not decorate; see [colour as signal](/less-is-more-ui/notes/color-as-signal/).
 
 ## Motion without purpose
 

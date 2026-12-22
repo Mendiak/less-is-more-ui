@@ -1,6 +1,6 @@
 A grid is usually presented as a drawing: columns, gutters, guides over a layout. That is a teaching aid. In a finished interface, a grid should be invisible. You should feel that the page is ordered without being able to point at the mechanism.
 
-When the mechanism becomes visible — cards inside cards, dividers between every row, background colours marking sections — the grid has failed as a grid and been replaced by decoration.
+When the mechanism becomes visible (cards inside cards, dividers between every row, background colours marking sections), the grid has failed as a grid and been replaced by decoration.
 
 ## What alignment does that borders cannot
 
@@ -14,10 +14,10 @@ Alignment is also more robust. Borders multiply when content changes: a new row 
 
 Following Müller-Brockmann, the grid is decided before anything is styled. Four numbers are enough:
 
-1. **Columns** — 12 on desktop, 6 on tablet, 4 on mobile.
-2. **Gutter** — one value from the spacing scale, usually 16px on desktop and 8px on narrow screens.
-3. **Margins** — the outer breathing room, also from the scale.
-4. **Baseline** — the vertical rhythm. In this system, 8px.
+1. **Columns**: 12 on desktop, 6 on tablet, 4 on mobile.
+2. **Gutter**: one value from the spacing scale, usually 16px on desktop and 8px on narrow screens.
+3. **Margins**: the outer breathing room, also from the scale.
+4. **Baseline**: the vertical rhythm. In this system, 8px.
 
 Placement is expressed as spans, never as fixed widths:
 

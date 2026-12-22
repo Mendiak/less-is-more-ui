@@ -6,7 +6,7 @@
       "name": "What is a minimalist design system?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A small set of decisions — type scale, spacing, colour roles and component rules — that removes choices which do not serve the task. In Less Is More UI those decisions are written as six axioms, a token set and a small CSS layer, so a team or an AI agent applies the same reasoning to every screen."
+        "text": "A small set of decisions (type scale, spacing, colour roles and component rules) that removes choices which do not serve the task. In Less Is More UI those decisions are written as six axioms, a token set and a small CSS layer, so a team or an AI agent applies the same reasoning to every screen."
       }
     },
     {
@@ -14,7 +14,7 @@
       "name": "What exactly is included?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Three CSS files — references/tokens.css, assets/css/reset.css and assets/css/components.css — plus the skill instructions used by AI agents. No JavaScript, no build step and no framework."
+        "text": "Three CSS files (references/tokens.css, assets/css/reset.css and assets/css/components.css) plus the skill instructions used by AI agents. No JavaScript, no build step and no framework."
       }
     },
     {

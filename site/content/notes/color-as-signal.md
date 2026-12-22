@@ -8,7 +8,7 @@ In a restrained interface, colour has three legitimate jobs.
 
 **State.** Error, success, warning, selected, disabled. These are conditions the user must be able to detect without reading. A single red for destructive conditions and a single muted accent for active state is usually enough.
 
-**Identity.** A brand colour used in one place — a mark, a primary action, a link — establishes authorship without turning the interface into an advertisement for its palette.
+**Identity.** A brand colour used in one place (a mark, a primary action, a link) establishes authorship without turning the interface into an advertisement for its palette.
 
 **Legibility.** Selection highlight, focus ring and link treatment are colour doing functional work. They should meet contrast requirements before they meet brand requirements.
 
@@ -40,7 +40,7 @@ Semantic names matter more than the values. `--ui-text-muted` survives a redesig
 
 ## Dark mode is not an inversion
 
-Flipping light values to dark ones produces glare: pure white text on pure black vibrates, and saturated accents become fluorescent. A dark theme needs its own decisions — slightly reduced text weight, a softer white, borders that are visible without becoming lines.
+Flipping light values to dark ones produces glare: pure white text on pure black vibrates, and saturated accents become fluorescent. A dark theme needs its own decisions: slightly reduced text weight, a softer white, borders that are visible without becoming lines.
 
 The rule stays the same: the accent should be one of the few chromatic elements on the screen. Dark mode is a change of values, not a change of role.
 

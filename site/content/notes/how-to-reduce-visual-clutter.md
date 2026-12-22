@@ -22,7 +22,7 @@ If an element needs to look raised to be understood as interactive, it is probab
 
 ## 4. Cut the icon layer
 
-Icons next to every headline and navigation item are one of the most common sources of clutter. An icon is useful when it replaces a familiar label or speeds up scanning — a search magnifier in a toolbar, a close cross on a dialog. It is noise when it repeats the adjacent text or exists only to make a layout feel "designed".
+Icons next to every headline and navigation item are one of the most common sources of clutter. An icon is useful when it replaces a familiar label or speeds up scanning: a search magnifier in a toolbar, a close cross on a dialog. It is noise when it repeats the adjacent text or exists only to make a layout feel "designed".
 
 Go through the screen and ask of each icon: does removing it change what the user understands or how fast they act? If not, remove it. The [anti-patterns guide](/less-is-more-ui/docs/anti-patterns/) covers redundant icons and related patterns.
 
