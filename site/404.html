@@ -24,6 +24,7 @@
             --text: light-dark(#000000, #ffffff);
             --muted: light-dark(#444444, #aaaaaa);
             --rule: light-dark(#000000, #ffffff);
+            --accent: light-dark(#C0271E, #F03C31);
         }
         *,
         *::before,
@@ -42,7 +43,7 @@
         }
         main {
             max-width: 34rem;
-            border-left: 1px solid var(--rule);
+            border-left: 3px solid var(--accent);
             padding-left: 1.5rem;
         }
         .eyebrow {
@@ -59,6 +60,7 @@
         }
         p { color: var(--muted); margin: 0 0 2rem; }
         a { color: var(--text); text-underline-offset: 0.2em; }
+        a:hover { color: var(--accent); }
         .links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
     </style>
 </head>

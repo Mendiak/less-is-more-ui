@@ -30,10 +30,9 @@ document.addEventListener('click', function (event) {
     }
 
     if (href.charAt(0) === '#') {
-        var nav = link.closest('.index-nav, .sticky-nav, .footer-minimal-nav, .site-nav, .docs-sidebar, .page-toc, .pager, .explore-nav');
+        var nav = link.closest('.index-nav, .sticky-nav, .footer-minimal-nav, .site-nav, .docs-sidebar, .page-toc, .pager');
         if (!nav) return;
         var location = nav.classList.contains('index-nav') ? 'hero' :
-            nav.classList.contains('explore-nav') ? 'explore' :
             nav.classList.contains('sticky-nav') ? 'sticky' :
             nav.classList.contains('docs-sidebar') ? 'sidebar' :
             nav.classList.contains('page-toc') ? 'toc' :
@@ -411,3 +410,143 @@ if (darkSchemeQuery.addEventListener) {
 } else if (darkSchemeQuery.addListener) {
     darkSchemeQuery.addListener(syncThemeToggle);
 }
+// Portrait dithering: apply an ordered (Bayer 8x8) dither at the portrait's
+// real on-screen size instead of baking it into the image, so dots stay
+// crisp at any width, pixel ratio and theme.
+(function initPortraitDither() {
+    const images = document.querySelectorAll('.designer-image');
+    if (!images.length) return;
+    if (!document.createElement('canvas').getContext) return;
+
+    const BAYER = [
+         0, 32,  8, 40,  2, 34, 10, 42,
+        48, 16, 56, 24, 50, 18, 58, 26,
+        12, 44,  4, 36, 14, 46,  6, 38,
+        60, 28, 52, 20, 62, 30, 54, 22,
+         3, 35, 11, 43,  1, 33,  9, 41,
+        51, 19, 59, 27, 49, 17, 57, 25,
+        15, 47,  7, 39, 13, 45,  5, 37,
+        63, 31, 55, 23, 61, 29, 53, 21
+    ].map(function(value) { return (value + 0.5) / 64; });
+
+    const CONTRAST = 1.45;
+    const MIDPOINT = 0.5;
+
+    function isDarkTheme() {
+        const forced = document.documentElement.getAttribute('data-theme');
+        if (forced) return forced === 'dark';
+        return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    function inkFor(isDark) {
+        const fallback = isDark ? [242, 242, 242] : [25, 25, 25];
+        const raw = getComputedStyle(document.documentElement).getPropertyValue('--ui-text').trim();
+        const match = raw.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+        if (!match) return fallback;
+        let hex = match[1];
+        if (hex.length === 3) hex = hex.split('').map(function(c) { return c + c; }).join('');
+        return [parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16)];
+    }
+
+    function renderPortrait(img) {
+        const canvas = img._ditherCanvas;
+        const tmp = img._ditherTmp;
+        if (!canvas || !img.naturalWidth) return;
+
+        const width = Math.round(img.clientWidth);
+        const height = Math.round(img.clientHeight);
+        if (!width || !height) return;
+
+        if (canvas.width !== width || canvas.height !== height) {
+            canvas.width = width;
+            canvas.height = height;
+        }
+        if (tmp.width !== width || tmp.height !== height) {
+            tmp.width = width;
+            tmp.height = height;
+        }
+
+        // Average the photo down to CSS pixels first, then threshold per pixel.
+        const tctx = tmp.getContext('2d', { willReadFrequently: true });
+        tctx.imageSmoothingEnabled = true;
+        tctx.imageSmoothingQuality = 'high';
+        tctx.clearRect(0, 0, width, height);
+        tctx.drawImage(img, 0, 0, width, height);
+        const source = tctx.getImageData(0, 0, width, height).data;
+
+        const ctx = canvas.getContext('2d');
+        const frame = ctx.createImageData(width, height);
+        const data = frame.data;
+        const dark = isDarkTheme();
+        const ink = inkFor(dark);
+
+        for (let y = 0; y < height; y++) {
+            const row = (y & 7) * 8;
+            for (let x = 0; x < width; x++) {
+                const i = (y * width + x) * 4;
+                const luminance = (0.299 * source[i] + 0.587 * source[i + 1] + 0.114 * source[i + 2]) / 255;
+                let v = (luminance - MIDPOINT) * CONTRAST + MIDPOINT;
+                v = v < 0 ? 0 : v > 1 ? 1 : v;
+                const isLight = v >= BAYER[row + (x & 7)];
+                // Light paper: ink covers the dark pixels. Dark paper: ink covers the light ones.
+                if (dark ? isLight : !isLight) {
+                    data[i] = ink[0];
+                    data[i + 1] = ink[1];
+                    data[i + 2] = ink[2];
+                    data[i + 3] = 255;
+                }
+            }
+        }
+        ctx.putImageData(frame, 0, 0);
+        canvas.classList.add('is-ready');
+        img.classList.add('is-dithered');
+    }
+
+    function setup(img) {
+        if (img._ditherCanvas || !img.naturalWidth) return;
+
+        const figure = img.parentElement;
+        const canvas = document.createElement('canvas');
+        canvas.className = 'designer-image-canvas';
+        canvas.setAttribute('aria-hidden', 'true');
+        figure.appendChild(canvas);
+
+        img._ditherCanvas = canvas;
+        img._ditherTmp = document.createElement('canvas');
+
+        const schedule = function() {
+            if (img._ditherFrame) return;
+            img._ditherFrame = requestAnimationFrame(function() {
+                img._ditherFrame = null;
+                renderPortrait(img);
+            });
+        };
+
+        renderPortrait(img);
+
+        if ('ResizeObserver' in window) {
+            img._ditherResize = new ResizeObserver(schedule);
+            img._ditherResize.observe(figure);
+        } else {
+            window.addEventListener('resize', schedule);
+        }
+        img._ditherRedraw = schedule;
+    }
+
+    images.forEach(function(img) {
+        if (img.complete && img.naturalWidth) setup(img);
+        else img.addEventListener('load', function() { setup(img); }, { once: true });
+    });
+
+    // Redraw with the correct ink colour when the theme changes.
+    function redrawAll() {
+        images.forEach(function(img) {
+            if (img._ditherRedraw) img._ditherRedraw();
+        });
+    }
+
+    new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    if (darkQuery.addEventListener) darkQuery.addEventListener('change', redrawAll);
+})();

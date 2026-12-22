@@ -395,6 +395,15 @@ main {
     text-wrap: balance;
 }
 
+.pillar-header h2::before {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-bottom: var(--space-3);
+    background-color: var(--ui-accent);
+}
+
 .pillar-header p {
     grid-column: 9 / -1;
     font-size: var(--step-1);
@@ -423,10 +432,15 @@ main {
 }
 
 .designer-image-container {
+    position: relative;
     margin: 0;
     line-height: 0;
     background: var(--ui-surface-alt);
     width: 100%;
+}
+
+.designer-layout.landscape-layout.square-layout .designer-image-container {
+    max-width: 560px;
 }
 
 .designer-content {
@@ -479,7 +493,7 @@ main {
     line-height: 1.2;
     font-style: italic;
     max-width: var(--max-width-content);
-    border-left: 2px solid var(--ui-border-strong);
+    border-left: 2px solid var(--ui-accent);
     padding-left: var(--space-4);
 }
 
@@ -536,20 +550,209 @@ main {
 }
 
 .designer-image {
+    display: block;
     width: 100%;
     height: auto;
-    transition: filter var(--ui-transition);
+    filter: grayscale(1) contrast(1.1);
+    transition: filter var(--ui-transition), opacity var(--ui-transition);
 }
 
-/* Portraits are transparent PNGs with black ink; invert in dark themes. */
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .designer-image {
-    filter: invert(1);
+[data-theme="dark"] .designer-image {
+    filter: grayscale(1) invert(1) contrast(1.1);
 }
 
-@media (prefers-color-scheme: dark) {
-    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .designer-image {
-        filter: invert(1);
+/* The canvas is rendered at CSS-pixel resolution and scaled with
+   nearest-neighbour so every dithered dot stays a crisp square. */
+.designer-image-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--ui-transition);
+}
+
+.designer-image-canvas.is-ready {
+    opacity: 1;
+}
+
+/* Hide the plain photo while the dithered version is showing. */
+.designer-image.is-dithered {
+    opacity: 0;
+}
+
+.designer-image-container:hover .designer-image-canvas.is-ready {
+    opacity: 0;
+}
+
+.designer-image-container:hover .designer-image,
+.designer-image-container:hover .designer-image.is-dithered {
+    opacity: 1;
+    filter: grayscale(1) contrast(1.1);
+}
+
+/* Registration marks, like a print proof */
+.designer-image-container::before,
+.designer-image-container::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    width: 11px;
+    height: 11px;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    background:
+        linear-gradient(#fff, #fff) center / 100% 1px no-repeat,
+        linear-gradient(#fff, #fff) center / 1px 100% no-repeat;
+}
+
+.designer-image-container::before {
+    top: 12px;
+    left: 12px;
+}
+
+.designer-image-container::after {
+    right: 12px;
+    bottom: 12px;
+}
+
+/* Keyword over the portrait, inverted by the backdrop */
+.designer-word {
+    position: absolute;
+    z-index: 2;
+    max-width: calc(100% - 60px);
+    font-family: var(--ui-font-sans);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: #fff;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    user-select: none;
+}
+
+[data-theme="dark"] .designer-word {
+    color: #fff;
+}
+
+/* Each portrait gets its own typographic gesture. */
+.designer-word--less {
+    top: 50%;
+    right: 22px;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    font-weight: 700;
+    letter-spacing: 0.22em;
+}
+
+.designer-word--form {
+    top: 34px;
+    left: 20px;
+    font-size: clamp(2.75rem, 10vw, 6rem);
+    letter-spacing: -0.05em;
+    line-height: 0.8;
+}
+
+.designer-word--weniger {
+    left: 50%;
+    bottom: 64px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: clamp(3rem, 11vw, 8rem);
+    letter-spacing: -0.05em;
+}
+
+.designer-word--better {
+    top: 22px;
+    right: 28px;
+    font-size: clamp(2rem, 7vw, 5rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.designer-word--grid {
+    left: 20px;
+    bottom: 24px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--ui-font-mono);
+    font-size: clamp(1.4rem, 4vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: 0.3em;
+}
+
+.designer-word--system {
+    left: 20px;
+    bottom: 62px;
+    font-size: clamp(2.25rem, 6.5vw, 4.75rem);
+    letter-spacing: -0.06em;
+}
+
+/* On wider screens the words break out of the photo frame and sit on top of it. */
+@media (min-width: 900px) {
+    .designer-word--less {
+        right: -26px;
     }
+
+    .designer-word--form {
+        left: -40px;
+    }
+
+    .designer-word--system {
+        left: auto;
+        right: -44px;
+    }
+
+    .designer-word--weniger {
+        left: auto;
+        right: -52px;
+        transform: none;
+        bottom: 40px;
+    }
+
+    .designer-word--better {
+        right: -36px;
+    }
+
+    .designer-word--grid {
+        left: -24px;
+    }
+}
+
+/* Small print plate, bottom-left */
+.designer-plate {
+    position: absolute;
+    z-index: 2;
+    left: 12px;
+    bottom: 12px;
+    max-width: calc(100% - 60px);
+    padding: 5px 9px 5px 8px;
+    background: var(--ui-text);
+    color: var(--ui-bg);
+    border-left: 2px solid var(--ui-accent);
+    font-family: var(--ui-font-mono);
+    font-size: var(--step--2);
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.designer-plate a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--ui-transition);
+}
+
+.designer-plate a:hover,
+.designer-plate a:focus-visible {
+    border-bottom-color: currentColor;
 }
 
 section {
@@ -928,7 +1131,7 @@ label {
 }
 
 .main-footer .footer-meta-row {
-    border-top-color: currentColor;
+    border-top: 2px solid var(--ui-accent);
 }
 
 .main-footer .footer-legal .divider {
@@ -938,6 +1141,23 @@ label {
 
 .main-footer .footer-legal .footer-minimal-link {
     opacity: 1;
+}
+
+.footer-credits {
+    margin: var(--space-6) 0 0;
+    font-family: var(--ui-font-mono);
+    font-size: var(--step--2);
+    line-height: 1.6;
+    color: var(--ui-surface);
+    opacity: 0.55;
+}
+
+.main-footer .footer-credits .footer-minimal-link {
+    display: inline;
+    font-size: inherit;
+    font-weight: 400;
+    opacity: 1;
+    border-bottom: 1px solid currentColor;
 }
 
 .github-badge {
@@ -984,6 +1204,23 @@ label {
     color: var(--ui-text-dim);
     font-style: italic;
     font-weight: 400;
+}
+
+.comparison-header .eyebrow,
+.step-number {
+    color: var(--ui-accent-ink);
+}
+
+[data-theme="dark"] .comparison-header .eyebrow,
+[data-theme="dark"] .step-number {
+    color: var(--ui-accent);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .comparison-header .eyebrow,
+    :root:not([data-theme="light"]) .step-number {
+        color: var(--ui-accent);
+    }
 }
 
 .comparison-header {
@@ -2179,6 +2416,7 @@ footer a:hover {
     font-size: var(--step--1);
     color: var(--ui-text-muted);
 }
+
 
 /* Explore: links from the showcase to the documentation */
 .explore-nav {

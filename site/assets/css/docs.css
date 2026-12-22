@@ -42,12 +42,23 @@ body {
 }
 
 .site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
     font-size: var(--step-0);
     font-weight: 700;
     letter-spacing: var(--ui-tracking-tight);
     color: var(--ui-text);
     text-decoration: none;
     white-space: nowrap;
+}
+
+.site-brand::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background-color: var(--ui-accent);
+    flex-shrink: 0;
 }
 
 .site-nav {
@@ -69,6 +80,12 @@ body {
 .site-nav a:hover {
     color: var(--ui-text);
     text-decoration-color: currentColor;
+}
+
+.site-nav a[aria-current="page"] {
+    color: var(--ui-text);
+    font-weight: 600;
+    border-bottom-color: var(--ui-accent);
 }
 
 .site-actions {
@@ -157,12 +174,23 @@ body {
 }
 
 .sidebar-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
     margin: 0 0 var(--space-2);
     font-family: var(--ui-font-mono);
     font-size: var(--step--2);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ui-text-dim);
+}
+
+.sidebar-title::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background-color: var(--ui-accent);
+    flex-shrink: 0;
 }
 
 .docs-sidebar ul,
@@ -194,6 +222,9 @@ body {
 .docs-sidebar a[aria-current="page"] {
     color: var(--ui-text);
     font-weight: 600;
+    border-left: 2px solid var(--ui-accent);
+    padding-left: var(--space-1);
+    margin-left: calc(var(--space-1) * -1 - 2px);
 }
 
 .page-toc {
@@ -250,6 +281,15 @@ body {
     margin: 0 0 var(--space-3);
 }
 
+.prose h1::before {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-bottom: var(--space-3);
+    background-color: var(--ui-accent);
+}
+
 .prose .lead {
     font-size: var(--step-1);
     line-height: 1.5;
@@ -291,6 +331,10 @@ body {
     color: var(--ui-text-para);
 }
 
+.prose li::marker {
+    color: var(--ui-accent);
+}
+
 .prose li > ul,
 .prose li > ol {
     margin-top: var(--space-1);
@@ -308,6 +352,16 @@ body {
     color: var(--ui-accent-ink);
 }
 
+[data-theme="dark"] .prose a:hover {
+    color: var(--ui-accent);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .prose a:hover {
+        color: var(--ui-accent);
+    }
+}
+
 .prose strong {
     color: var(--ui-text);
     font-weight: 600;
@@ -316,7 +370,7 @@ body {
 .prose blockquote {
     margin: var(--space-4) 0;
     padding-left: var(--space-3);
-    border-left: 2px solid var(--ui-border-strong);
+    border-left: 2px solid var(--ui-accent);
     font-size: var(--step-1);
     font-style: italic;
 }
@@ -346,6 +400,7 @@ body {
     overflow-x: auto;
     background-color: var(--ui-surface-alt);
     border: 1px solid var(--ui-border-silent);
+    border-left: 2px solid var(--ui-accent);
     border-radius: var(--ui-radius);
     font-size: var(--step--1);
     line-height: 1.6;
@@ -412,7 +467,7 @@ body {
 
 .prose th {
     font-weight: 600;
-    border-bottom-color: var(--ui-border-strong);
+    border-bottom: 2px solid var(--ui-accent);
 }
 
 /* Pager */
@@ -436,6 +491,9 @@ body {
 
 .pager a:hover {
     text-decoration: underline;
+    text-decoration-color: var(--ui-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
 }
 
 .pager span {
@@ -512,7 +570,7 @@ body {
     float: right;
     font-family: var(--ui-font-mono);
     font-weight: 400;
-    color: var(--ui-text-dim);
+    color: var(--ui-accent);
 }
 
 .faq-item[open] summary::after {
@@ -577,7 +635,7 @@ body {
    ------------------------------------------------------------------------- */
 
 .site-footer {
-    border-top: 1px solid var(--ui-border-silent);
+    border-top: 2px solid var(--ui-accent);
     padding: var(--space-8) var(--space-4);
     font-size: var(--step--1);
     color: var(--ui-text-muted);
@@ -617,6 +675,8 @@ body {
 .site-footer-nav a:hover {
     color: var(--ui-text);
     text-decoration: underline;
+    text-decoration-color: var(--ui-accent);
+    text-underline-offset: 4px;
 }
 
 .site-footer-meta {

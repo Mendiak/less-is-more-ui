@@ -207,7 +207,10 @@ const titleCase = (value) => value
 
 const template = await read('site/templates/layout.html');
 
-const navHtml = nav.map((item) => `<a href="${site.base}${item.path}">${item.label}</a>`).join('');
+const renderNav = (page) => nav.map((item) => {
+  const current = page.path === item.path || page.path.startsWith(item.path);
+  return `<a href="${site.base}${item.path}"${current ? ' aria-current="page"' : ''}>${item.label}</a>`;
+}).join('');
 
 function breadcrumbsFor(page) {
   const parts = page.path.split('/').filter(Boolean);
@@ -419,7 +422,7 @@ for (const page of pages) {
     .replaceAll('{{OG_IMAGE}}', abs('assets/images/github-screenshot.png'))
     .replaceAll('{{OG_TYPE}}', isArticle ? 'article' : 'website')
     .replaceAll('{{ARTICLE_META}}', articleMeta)
-    .replaceAll('{{NAV}}', navHtml)
+    .replaceAll('{{NAV}}', renderNav(page))
     .replaceAll('{{MAIN}}', main)
     .replaceAll('{{JSONLD}}', renderJsonLd(page, { isArticle, faq }))
     .replaceAll('{{BASE}}', site.base);
