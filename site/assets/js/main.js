@@ -439,8 +439,10 @@ if (darkSchemeQuery.addEventListener) {
     const MIDPOINT = 0.5;
 
     function isDarkTheme() {
-        const forced = document.documentElement.getAttribute('data-theme');
-        if (forced) return forced === 'dark';
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        const scheme = meta ? meta.getAttribute('content') : '';
+        if (scheme === 'dark') return true;
+        if (scheme === 'light') return false;
         return window.matchMedia('(prefers-color-scheme: dark)').matches;
     }
 
@@ -551,7 +553,10 @@ if (darkSchemeQuery.addEventListener) {
         });
     }
 
-    new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    const schemeObserver = new MutationObserver(redrawAll);
+    schemeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+    if (schemeMeta) schemeObserver.observe(schemeMeta, { attributes: true, attributeFilter: ['content'] });
 
     const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
     if (darkQuery.addEventListener) darkQuery.addEventListener('change', redrawAll);

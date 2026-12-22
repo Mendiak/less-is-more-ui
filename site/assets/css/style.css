@@ -557,10 +557,6 @@ main {
     transition: filter var(--ui-transition), opacity var(--ui-transition);
 }
 
-[data-theme="dark"] .designer-image {
-    filter: grayscale(1) invert(1) contrast(1.1);
-}
-
 /* The canvas is rendered at CSS-pixel resolution and scaled with
    nearest-neighbour so every dithered dot stays a crisp square. */
 .designer-image-canvas {
