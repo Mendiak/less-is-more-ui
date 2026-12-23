@@ -44,6 +44,39 @@ body {
     outline-offset: 2px;
 }
 
+/* Base link states: visited recedes to the muted ink, hover uses the accent */
+a {
+    color: var(--ui-text);
+    text-decoration-color: var(--ui-border-silent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+a:visited {
+    color: var(--ui-text-dim);
+}
+
+a:hover {
+    color: var(--ui-accent-ink);
+    text-decoration-color: currentColor;
+}
+
+a:active {
+    color: var(--ui-accent-ink);
+}
+
+[data-theme="dark"] a:hover,
+[data-theme="dark"] a:active {
+    color: var(--ui-accent);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) a:hover,
+    :root:not([data-theme="light"]) a:active {
+        color: var(--ui-accent);
+    }
+}
+
 /* Skip link */
 .skip-link {
     position: fixed;

@@ -348,16 +348,23 @@ body {
     text-underline-offset: 3px;
 }
 
-.prose a:hover {
+.prose a:visited {
+    color: var(--ui-text-dim);
+}
+
+.prose a:hover,
+.prose a:active {
     color: var(--ui-accent-ink);
 }
 
-[data-theme="dark"] .prose a:hover {
+[data-theme="dark"] .prose a:hover,
+[data-theme="dark"] .prose a:active {
     color: var(--ui-accent);
 }
 
 @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .prose a:hover {
+    :root:not([data-theme="light"]) .prose a:hover,
+    :root:not([data-theme="light"]) .prose a:active {
         color: var(--ui-accent);
     }
 }
