@@ -1052,25 +1052,18 @@ label {
 }
 
 .footer-meta-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8);
+    align-items: start;
     padding-top: var(--space-8);
     border-top: 1px solid var(--ui-border-silent);
-    flex-wrap: wrap;
-    gap: var(--space-4);
 }
 
-.footer-nav-groups {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-6) var(--space-12);
-}
-
-.footer-nav-group {
+.footer-column {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: var(--space-3);
 }
 
 .footer-nav-label {
@@ -1081,17 +1074,12 @@ label {
     color: var(--ui-text-dim);
 }
 
-.footer-nav-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-4);
-}
-
-.footer-meta-aside {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: var(--space-3);
+.footer-link-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
 }
 
 .footer-minimal-link {
@@ -1106,21 +1094,6 @@ label {
     color: var(--ui-text);
 }
 
-.footer-legal {
-    font-size: var(--step--2);
-    font-family: var(--ui-font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--ui-text-dim);
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-}
-
-.footer-legal .divider {
-    color: var(--ui-border-silent);
-}
-
 /* Inverted footer */
 .main-footer a {
     color: var(--ui-surface);
@@ -1132,8 +1105,7 @@ label {
 }
 
 .main-footer .eyebrow,
-.main-footer .rams-quote,
-.main-footer .footer-legal {
+.main-footer .rams-quote {
     color: var(--ui-surface);
     opacity: 0.8;
 }
@@ -1155,15 +1127,6 @@ label {
 
 .main-footer .footer-meta-row {
     border-top: 2px solid var(--ui-accent);
-}
-
-.main-footer .footer-legal .divider {
-    color: var(--ui-surface);
-    opacity: 0.4;
-}
-
-.main-footer .footer-legal .footer-minimal-link {
-    opacity: 1;
 }
 
 .footer-credits {
@@ -2319,13 +2282,8 @@ footer a:hover {
     }
     
     .footer-meta-row {
-        flex-direction: column;
-        align-items: flex-start;
+        grid-template-columns: 1fr;
         gap: var(--space-6);
-    }
-
-    .footer-meta-aside {
-        align-items: flex-start;
     }
 
     .substractive-steps {
