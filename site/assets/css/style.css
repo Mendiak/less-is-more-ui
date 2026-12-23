@@ -910,6 +910,17 @@ p {
     padding: 0;
 }
 
+.installation-box .installation-link {
+    color: var(--ui-surface);
+    font-size: var(--step-1);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.installation-box .installation-link:hover {
+    opacity: 0.8;
+}
+
 code {
     font-family: var(--ui-font-mono);
     font-size: var(--step--1);

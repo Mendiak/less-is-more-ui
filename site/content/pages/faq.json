@@ -22,7 +22,7 @@
       "name": "How do I install it?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "As an agent skill, run npx skills add Mendiak/less-is-more-ui. As a CSS package, run npm install @mendiak/less-is-more-ui and import the stylesheet, or individual files. The getting started guide has the exact commands."
+        "text": "As an agent skill, copy the install command from the Less Is More UI page on skills.sh. As a CSS package, run npm install @mendiak/less-is-more-ui and import the stylesheet, or individual files. The getting started guide has the exact steps."
       }
     },
     {

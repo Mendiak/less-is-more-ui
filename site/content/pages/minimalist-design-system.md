@@ -64,7 +64,7 @@ The same rules are distributed as an agent skill. An AI coding assistant that fo
 
 ## How to start
 
-1. Install the skill with `npx skills add Mendiak/less-is-more-ui` or the CSS package with `npm install @mendiak/less-is-more-ui`.
+1. Install the skill from [skills.sh](https://www.skills.sh/mendiak/less-is-more-ui/less-is-more-ui) or the CSS package with `npm install @mendiak/less-is-more-ui`.
 2. Read the [principles](/less-is-more-ui/docs/principles/) before copying components.
 3. Run the [design checklist](/less-is-more-ui/docs/checklist/) against one existing screen.
 4. Compare a noisy screen with its essential version in the [case studies](/less-is-more-ui/case-studies/).

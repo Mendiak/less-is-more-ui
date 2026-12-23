@@ -13,6 +13,7 @@ Mikel Aramendia designs and builds web interfaces. This project began as a set o
 - [Portfolio](https://mendiak.github.io/portfolio/)
 - [GitHub](https://github.com/Mendiak)
 - [npm](https://www.npmjs.com/package/@mendiak/less-is-more-ui)
+- [skills.sh](https://www.skills.sh/mendiak/less-is-more-ui/less-is-more-ui)
 
 ## Licence
 

@@ -24,11 +24,7 @@ Any agent that reads file-based instructions and project references. It is distr
 
 ## Install
 
-Install the skill into your project from the terminal:
-
-```bash
-npx skills add Mendiak/less-is-more-ui
-```
+Open the [Less Is More UI listing on skills.sh](https://www.skills.sh/mendiak/less-is-more-ui/less-is-more-ui) and copy the install command shown there into your terminal.
 
 Then ask your agent for the behaviour you want rather than for a style:
 

@@ -2,11 +2,7 @@ Less Is More UI ships in two forms: an agent skill that teaches an AI assistant 
 
 ## As an AI agent skill
 
-Install the skill into your project:
-
-```bash
-npx skills add Mendiak/less-is-more-ui
-```
+Open [Less Is More UI on skills.sh](https://www.skills.sh/mendiak/less-is-more-ui/less-is-more-ui) and copy the install command shown there into your terminal.
 
 The skill adds a set of instructions and references to your agent. From then on, requests such as "build a settings page" or "review this form" are answered with the axioms, the spacing scale and the component patterns applied by default.
 

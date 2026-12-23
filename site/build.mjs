@@ -475,6 +475,7 @@ ${llmsPages.map((page) => `- [${page.nav}](${abs(page.path)}): ${page.descriptio
 
 - [GitHub](https://github.com/Mendiak/less-is-more-ui)
 - [npm](https://www.npmjs.com/package/@mendiak/less-is-more-ui)
+- [skills.sh](https://www.skills.sh/mendiak/less-is-more-ui/less-is-more-ui)
 - [Skill definition](${abs('SKILL.md')})
 `;
 await writeFile(join(outDir, 'llms.txt'), llms, 'utf8');

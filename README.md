@@ -32,9 +32,7 @@ Modernist constraints that force content and function to the front:
 
 ### As an AI agent skill
 
-```bash
-npx skills add Mendiak/less-is-more-ui
-```
+Open the [Less Is More UI page on skills.sh](https://www.skills.sh/mendiak/less-is-more-ui/less-is-more-ui) and copy the install command shown there.
 
 The skill installs `SKILL.md`, the principle documents and the design tokens into your agent's skills directory. From then on, prompts such as *"simplify this dashboard"* are answered with the axioms and the system applied by default.
 
